@@ -18,12 +18,12 @@ phải chọn mốc cụ thể và quét lại trước khi merge.
 | F01 | Vite 8.1.5 (GHSA-p4f5-76q4-ffq7, Critical, RCE khi dev server mở ra mạng) và các advisory Vite/launch-editor cùng dải | `frontend/package.json` ghim Vite lên `8.1.7` qua `overrides["@angular/build"]`; lockfile chỉ đổi Vite và rolldown đi kèm. npm audit frontend: hết Critical. |
 | F05 | Docker dev publish cổng backend/frontend ra mọi giao diện mạng | `docker-compose.yml` ràng cổng về `127.0.0.1`; muốn mở cho máy khác phải đặt `DEV_BIND_HOST` có chủ đích. |
 | F03 | Workflow quét bảo mật của upstream bị bỏ qua trên fork | Thêm `.github/workflows/zacor-security.yml` (bundler-audit + npm audit), chỉ chạy trên repo này, quyền `contents: read`, action ghim theo commit SHA. |
+| N2 | `sanitize` 7.0.3 (GHSA-gvjx-gg7f-4rjq, GHSA-v33q-c83g-g2f2), `crass` 1.0.9, `omniauth` 2.4.2, `action_text-trix` 2.1.19 | Nâng lên `sanitize` 7.0.4 (Gemfile `~> 7.0.4`), `crass` 1.0.10, `omniauth` 2.4.3, `action_text-trix` 2.1.20. Chỉ đổi 4 gem này; phụ thuộc không đổi; checksum sha256 tính từ gói tải từ rubygems.org. Còn lại 2 advisory `image_processing` đã được upstream miễn trừ trong `.bundler-audit.yml`. |
 
 ## Còn mở
 
 | Mã | Việc | Ghi chú |
 |---|---|---|
-| N2 | Nâng `sanitize` 7.0.4, `crass` 1.0.10, `omniauth` 2.4.3, `action_text-trix` 2.1.20 | Cần mạng tới rubygems.org để cập nhật `Gemfile.lock` (kèm checksum). Trước khi xong, job `ruby-advisories` sẽ báo lỗi: đây là chủ đích. Lệnh: `bundle lock --conservative --update sanitize crass omniauth action_text-trix`. |
 | F02 | 6 mục High trong frontend (chuỗi `@xeokit`/`@loaders.gl` của module BIM, `image-size`) | Nếu Zacor không dùng BIM thì có thể loại bỏ khỏi bản build; sau đó hạ ngưỡng npm audit frontend xuống `high`. |
 | F04 | Bảo vệ nhánh `zacor/main` | Làm trong GitHub Settings → Rules: chặn force-push và xóa nhánh, yêu cầu check `zacor-security` trước khi merge. |
 | N4 | Dependabot alerts đang tắt | GitHub Settings → Advanced Security → bật Dependabot alerts. Chưa bật security updates tự động. |

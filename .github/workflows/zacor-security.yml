@@ -1,0 +1,60 @@
+# Upstream security workflows are gated on opf/openproject and skip on this fork.
+# See SECURITY-ZACOR.md.
+name: zacor-security
+
+on:
+  pull_request:
+  push:
+    branches: [zacor/main]
+  schedule:
+    - cron: "17 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zacor-security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ruby-advisories:
+    name: Ruby advisories (bundler-audit)
+    if: github.repository == 'hocvien84/zacor-workplace'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: "3.4"
+          bundler-cache: false
+      - name: Install bundler-audit
+        run: gem install bundler-audit --version "~> 0.9" --no-document
+      - name: Check Gemfile.lock against ruby-advisory-db
+        run: bundle-audit check --update --gemfile-lock Gemfile.lock
+
+  npm-advisories:
+    name: npm advisories
+    if: github.repository == 'hocvien84/zacor-workplace'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: npm audit (lockfile only, no install scripts)
+        run: |
+          set -euo pipefail
+          # Frontend gate is critical until the remaining high findings are triaged (SECURITY-ZACOR.md).
+          (cd frontend && npx --yes npm@11 audit --package-lock-only --ignore-scripts --audit-level=critical)
+          for d in . packages/service-worker extensions/blocknote-extensions extensions/op-blocknote-hocuspocus; do
+            echo "::group::$d"
+            (cd "$d" && npx --yes npm@11 audit --package-lock-only --ignore-scripts --audit-level=high)
+            echo "::endgroup::"
+          done

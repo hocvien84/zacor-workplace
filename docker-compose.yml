@@ -89,7 +89,8 @@ services:
       - frontend
       - hocuspocus
     ports:
-      - "${PORT:-3000}:3000"
+      # Zacor: loopback only by default; set DEV_BIND_HOST=0.0.0.0 only on a trusted network.
+      - "${DEV_BIND_HOST:-127.0.0.1}:${PORT:-3000}:3000"
 
   worker:
     <<: *backend
@@ -110,7 +111,8 @@ services:
     environment:
       __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: "openproject-assets.${OPENPROJECT_DOCKER_DEV_TLD:-local}"
     ports:
-      - "${FE_PORT:-4200}:4200"
+      # Zacor: never expose the Angular/Vite dev server (GHSA-p4f5-76q4-ffq7).
+      - "${DEV_BIND_HOST:-127.0.0.1}:${FE_PORT:-4200}:4200"
 
   db:
     image: openproject/postgres:${POSTGRES_VERSION:-18}

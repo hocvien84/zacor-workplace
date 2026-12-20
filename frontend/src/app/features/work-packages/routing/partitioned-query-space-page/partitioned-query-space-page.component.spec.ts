@@ -29,7 +29,6 @@ import { PathHelperService } from 'core-app/core/path-helper/path-helper.service
 import { BoardPartitionedPageComponent } from 'core-app/features/boards/board/board-partitioned-page/board-partitioned-page.component';
 import { WorkPackagesCalendarPageComponent } from 'core-app/features/calendar/wp-calendar-page/wp-calendar-page.component';
 import { TeamPlannerPageComponent } from 'core-app/features/team-planner/team-planner/page/team-planner-page.component';
-import { IFCViewerPageComponent } from 'core-app/features/bim/ifc_models/pages/viewer/ifc-viewer-page.component';
 import { WorkPackageViewPageComponent } from '../wp-view-page/wp-view-page.component';
 
 describe('partitioned page breadcrumb producers', () => {
@@ -46,7 +45,6 @@ describe('partitioned page breadcrumb producers', () => {
     [() => BoardPartitionedPageComponent.prototype.breadcrumbItems.call(context), '/boards'],
     [() => WorkPackagesCalendarPageComponent.prototype.breadcrumbItems.call(context), '/calendars'],
     [() => TeamPlannerPageComponent.prototype.breadcrumbItems.call(context), '/team_planners'],
-    [() => IFCViewerPageComponent.prototype.breadcrumbItems.call(context), '/bcf'],
   ] as const)('preserves the project and module routes (%s)', (producer, suffix) => {
     const items = producer();
 

@@ -33,7 +33,6 @@ import { WorkPackagesViewBase } from 'core-app/features/work-packages/routing/wp
 import { QueryResource } from 'core-app/features/hal/resources/query-resource';
 import { LatestOnly } from 'core-app/features/work-packages/routing/wp-view-base/latest-only';
 import { PartitionedQuerySpacePageComponent } from 'core-app/features/work-packages/routing/partitioned-query-space-page/partitioned-query-space-page.component';
-import { IFCViewerPageComponent } from 'core-app/features/bim/ifc_models/pages/viewer/ifc-viewer-page.component';
 import { WorkPackageEmbeddedBaseComponent } from 'core-app/features/work-packages/components/wp-table/embedded/wp-embedded-base.component';
 
 function fromPrototype<T extends object>(prototype:T, properties:Record<string, unknown>):T {
@@ -143,29 +142,6 @@ describe('table reloads', () => {
       page.ngOnDestroy();
 
       expect(responses[0].observed).toBe(false);
-    });
-  });
-
-  describe('of the BIM viewer page', () => {
-    it('initialize the BCF view with the latest response only', async () => {
-      const initializeBcfView = vi.fn();
-      const page = fromPrototype(IFCViewerPageComponent.prototype, {
-        reloads: new LatestOnly(),
-        currentQuery: queryWithResults('current'),
-        currentProject: { identifier: null },
-        wpListService: { getPaginationInfo: () => ({}), loadQueryFromExisting },
-        wpStatesInitialization: { initialize: vi.fn() },
-        bcfView: { initialize: initializeBcfView },
-      });
-      const older = queryWithResults('older');
-      const newer = queryWithResults('newer');
-
-      page.refresh(false, false);
-      page.refresh(false, false);
-      respond(1, newer);
-      respond(0, older);
-
-      await vi.waitFor(() => expect(initializeBcfView).toHaveBeenCalledExactlyOnceWith(newer, newer.results));
     });
   });
 

@@ -62,7 +62,6 @@ RSpec.describe Redmine::MenuManager do
                       :activity,
                       :roadmap,
                       :work_packages,
-                      :ifc_models,
                       :calendar_view,
                       :gantt,
                       :team_planner_view,

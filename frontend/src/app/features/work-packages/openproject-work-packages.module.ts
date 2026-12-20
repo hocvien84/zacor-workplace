@@ -209,7 +209,6 @@ import {
 import {
   WorkPackageRelationsService,
 } from 'core-app/features/work-packages/components/wp-relations/wp-relations.service';
-import { OpenprojectBcfModule } from 'core-app/features/bim/bcf/openproject-bcf.module';
 import {
   WorkPackageRelationsAutocompleteComponent,
 } from 'core-app/features/work-packages/components/wp-relations/wp-relations-create/wp-relations-autocomplete/wp-relations-autocomplete.component';
@@ -438,8 +437,6 @@ import { OcticonOutletDirective } from 'core-app/shared/components/primer/octico
     OpenprojectEditorModule,
 
     OpenprojectAttachmentsModule,
-
-    OpenprojectBcfModule,
 
     OpenprojectModalModule,
 

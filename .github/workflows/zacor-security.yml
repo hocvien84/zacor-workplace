@@ -51,9 +51,7 @@ jobs:
       - name: npm audit (lockfile only, no install scripts)
         run: |
           set -euo pipefail
-          # Frontend gate is critical until the remaining high findings are triaged (SECURITY-ZACOR.md).
-          (cd frontend && npx --yes npm@11 audit --package-lock-only --ignore-scripts --audit-level=critical)
-          for d in . packages/service-worker extensions/blocknote-extensions extensions/op-blocknote-hocuspocus; do
+          for d in . frontend packages/service-worker extensions/blocknote-extensions extensions/op-blocknote-hocuspocus; do
             echo "::group::$d"
             (cd "$d" && npx --yes npm@11 audit --package-lock-only --ignore-scripts --audit-level=high)
             echo "::endgroup::"

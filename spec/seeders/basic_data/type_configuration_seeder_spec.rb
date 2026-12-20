@@ -30,7 +30,7 @@
 require "spec_helper"
 
 RSpec.describe BasicData::TypeConfigurationSeeder do
-  include_context "with basic seed data", edition: "bim"
+  include_context "with basic seed data"
 
   subject(:seeder) { described_class.new(seed_data) }
 

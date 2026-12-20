@@ -78,13 +78,6 @@ PATH
       acts_as_list (~> 1.2.0)
 
 PATH
-  remote: modules/bim
-  specs:
-    openproject-bim (1.0.0)
-      activerecord-import
-      rubyzip (~> 3.4.1)
-
-PATH
   remote: modules/boards
   specs:
     openproject-boards (1.0.0)
@@ -1671,7 +1664,6 @@ DEPENDENCIES
   openproject-auth_saml!
   openproject-avatars!
   openproject-backlogs!
-  openproject-bim!
   openproject-boards!
   openproject-calendar!
   openproject-documents!
@@ -2085,7 +2077,6 @@ CHECKSUMS
   openproject-auth_saml (1.0.0)
   openproject-avatars (1.0.0)
   openproject-backlogs (1.0.0)
-  openproject-bim (1.0.0)
   openproject-boards (1.0.0)
   openproject-calendar (1.0.0)
   openproject-documents (1.0.0)

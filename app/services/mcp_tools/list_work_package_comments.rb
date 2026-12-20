@@ -66,8 +66,7 @@ module McpTools
           .includes(:data,
                     :customizable_journals,
                     :attachable_journals,
-                    :storable_journals,
-                    :bcf_comment)
+                    :storable_journals)
           .where.not(notes: "")
           .order(created_at: :desc)
       )

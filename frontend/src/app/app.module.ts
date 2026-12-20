@@ -39,7 +39,6 @@ import { OpSpotModule } from 'core-app/spot/spot.module';
 import { OpDragScrollDirective } from 'core-app/shared/directives/op-drag-scroll/op-drag-scroll.directive';
 import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/openproject-work-packages.module';
 import { OpenprojectBoardsModule } from 'core-app/features/boards/openproject-boards.module';
-import { OpenprojectBimModule } from 'core-app/features/bim/openproject-bim.module';
 import { OpenprojectAttachmentsModule } from 'core-app/shared/components/attachments/openproject-attachments.module';
 import { OpenprojectEditorModule } from 'core-app/shared/components/editor/openproject-editor.module';
 import { OpenprojectGridsModule } from 'core-app/shared/components/grids/openproject-grids.module';
@@ -57,9 +56,6 @@ import {
 } from 'core-app/shared/components/autocompleter/members-autocompleter/members.module';
 import { OpenprojectAugmentingModule } from 'core-app/core/augmenting/openproject-augmenting.module';
 import { OpenprojectModalModule } from 'core-app/shared/components/modal/modal.module';
-import {
-  RevitAddInSettingsButtonService,
-} from 'core-app/features/bim/revit_add_in/revit-add-in-settings-button.service';
 import { OpenprojectEnterpriseModule } from 'core-app/features/enterprise/openproject-enterprise.module';
 import { ConfirmDialogService } from 'core-app/shared/components/modals/confirm-dialog/confirm-dialog.service';
 import { ConfirmDialogModalComponent } from 'core-app/shared/components/modals/confirm-dialog/confirm-dialog.modal';
@@ -148,10 +144,6 @@ import {
   BoardEntryComponent,
 } from 'core-app/features/boards/board/board-partitioned-page/board-entry.component';
 import { CalendarEntryComponent } from 'core-app/features/calendar/calendar-entry.component';
-import { IfcViewerEntryComponent } from 'core-app/features/bim/ifc_models/pages/viewer/ifc-viewer-entry.component';
-import {
-  BcfContentRightEntryComponent,
-} from 'core-app/features/bim/ifc_models/bcf/split/right/bcf-content-right-entry.component';
 import { TeamPlannerEntryComponent } from 'core-app/features/team-planner/team-planner/team-planner-entry.component';
 import { TeamPlannerModule } from 'core-app/features/team-planner/team-planner/team-planner.module';
 import {
@@ -226,9 +218,6 @@ export function initializeServices(injector:Injector) {
     const currentProject = injector.get(CurrentProjectService);
     const timeEntryTimerService = injector.get(TimeEntryTimerService);
 
-    // Conditionally add the Revit Add-In settings button
-    injector.get(RevitAddInSettingsButtonService);
-
     const runOnRenderAndLoad = () => {
       topMenuService.register();
       contextMenu.register();
@@ -296,9 +285,6 @@ export function initializeServices(injector:Injector) {
     // Boards
     OpenprojectBoardsModule,
 
-    // BIM/BCF
-    OpenprojectBimModule,
-
     // Work packages in graph representation
     OpenprojectWorkPackageGraphsModule,
     // Calendar module
@@ -359,7 +345,6 @@ export function initializeServices(injector:Injector) {
     },
     PaginationService,
     ConfirmDialogService,
-    RevitAddInSettingsButtonService,
     CopyToClipboardService,
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
   ],
@@ -401,8 +386,6 @@ export class OpenProjectModule implements DoBootstrap {
     registerCustomElement('opce-wp-split-view', WorkPackageSplitViewEntryComponent, { injector });
     registerCustomElement('opce-wp-split-create', WorkPackageSplitCreateEntryComponent, { injector });
     registerCustomElement('opce-board-view', BoardEntryComponent, { injector });
-    registerCustomElement('opce-ifc-viewer-view', IfcViewerEntryComponent, { injector });
-    registerCustomElement('opce-bcf-content-right', BcfContentRightEntryComponent, { injector });
     registerCustomElement('opce-calendar-view', CalendarEntryComponent, { injector });
     registerCustomElement('opce-team-planner-view', TeamPlannerEntryComponent, { injector });
     registerCustomElement('opce-wp-full-view', WorkPackageFullViewEntryComponent, { injector });

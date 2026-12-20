@@ -291,25 +291,6 @@ RSpec.describe DemoData::WorkPackageSeeder do
     end
   end
 
-  context "with a parent relation by reference inside a nested children property with a bcf uuid" do
-    let(:bcf_work_package) { create(:work_package, project:) }
-    let(:bcf_issue) { create(:bcf_issue, work_package: bcf_work_package, uuid: "fbbf9ecf-5721-4bf1-a08c-aed50dc19353") }
-    let(:work_packages_data) do
-      [
-        work_package_data(subject: "Grand-parent",
-                          children: [
-                            work_package_data(subject: "Parent", reference: :this_one)
-                          ]),
-        work_package_data(bcf_issue_uuid: bcf_issue.uuid, parent: :this_one)
-      ]
-    end
-
-    it "creates parent-child relations between work packages" do
-      expect(bcf_work_package.reload.parent).to eq(WorkPackage.find_by(subject: "Parent"))
-      expect(WorkPackage.find_by(subject: "Parent").parent).to eq(WorkPackage.find_by(subject: "Grand-parent"))
-    end
-  end
-
   context "with a relations array" do
     let(:work_packages_data) do
       [
@@ -486,33 +467,6 @@ RSpec.describe DemoData::WorkPackageSeeder do
     it "assigns work packages with assigned_to referencing the user" do
       work_package = WorkPackage.find_by(subject: "with assigned_to")
       expect(work_package.assigned_to).to eq(a_user)
-    end
-
-    context "with a BCF work package data" do
-      let(:bcf_work_package_without_assigned_to) { create(:work_package, project:) }
-      let(:bcf_issue_without_assigned_to) do
-        create(:bcf_issue, work_package: bcf_work_package_without_assigned_to, uuid: "aaaaaaaa-5721-4bf1-a08c-aed50dc19353")
-      end
-      let(:bcf_work_package_with_assigned_to) { create(:work_package, project:) }
-      let(:bcf_issue_with_assigned_to) do
-        create(:bcf_issue, work_package: bcf_work_package_with_assigned_to, uuid: "bbbbbbbb-5721-4bf1-a08c-aed50dc19353")
-      end
-      let(:work_packages_data) do
-        [
-          work_package_data(bcf_issue_uuid: bcf_issue_without_assigned_to.uuid),
-          work_package_data(bcf_issue_uuid: bcf_issue_with_assigned_to.uuid, assigned_to: :user_bernard)
-        ]
-      end
-
-      it "assigns work packages without assigned_to to the admin user" do
-        expect(bcf_work_package_without_assigned_to.reload.assigned_to)
-          .to eq(User.user.admin.last)
-      end
-
-      it "assigns work packages with assigned_to referencing the user lastname" do
-        expect(bcf_work_package_with_assigned_to.reload.assigned_to)
-          .to eq(a_user)
-      end
     end
   end
 end

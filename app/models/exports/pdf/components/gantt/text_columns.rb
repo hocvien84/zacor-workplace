@@ -35,7 +35,6 @@ module Exports::PDF::Components::Gantt
 
     EXCLUDED_SELECT_CLASS_NAMES = %w[
       Queries::WorkPackages::Selects::RelationSelect
-      Bim::Queries::WorkPackages::Selects::BcfThumbnailSelect
     ].freeze
     FIXED_COLUMN_TYPES = %i[date datetime integer float decimal boolean].freeze
     FIXED_COMPUTED_COLUMN_NAMES = %w[spent_hours material_costs labor_costs overall_costs].freeze

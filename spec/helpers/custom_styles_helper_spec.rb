@@ -328,14 +328,14 @@ RSpec.describe CustomStylesHelper do
           :custom_style,
           theme_logo: "logo_openproject.png",
           theme_logo_dark: "icon_logo.svg",
-          theme_logo_light_high_contrast: "bim/logo_openproject_bim_big_coloured.png"
+          theme_logo_light_high_contrast: "logo-white-bg-ua.png"
         )
       end
 
       it "uses each theme logo for its own mode" do
         expect(logo_urls[:desktop]).to eq(
           light: helper.asset_path("logo_openproject.png"),
-          light_high_contrast: helper.asset_path("bim/logo_openproject_bim_big_coloured.png"),
+          light_high_contrast: helper.asset_path("logo-white-bg-ua.png"),
           dark: helper.asset_path("icon_logo.svg")
         )
       end

@@ -48,8 +48,7 @@ module API
               .includes(:data,
                         :customizable_journals,
                         :attachable_journals,
-                        :storable_journals,
-                        :bcf_comment)
+                        :storable_journals)
 
             Activities::ActivityCollectionRepresenter.new(journals,
                                                           self_link:,

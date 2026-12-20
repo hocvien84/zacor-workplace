@@ -981,26 +981,6 @@
       "note": "The SQL string contains only model table names and the integer IDs of the active descendant projects."
     },
     {
-      "warning_type": "File Access",
-      "warning_code": 16,
-      "fingerprint": "e500e6e18abe0a541b6e4969e3c3a65f9024604665fa8cd139e9c5e91f2d61ff",
-      "check_name": "FileAccess",
-      "message": "Model attribute used in file name",
-      "file": "modules/bim/app/controllers/bim/bcf/issues_controller.rb",
-      "line": 200,
-      "link": "https://brakemanscanner.org/docs/warning_types/file_access/",
-      "code": "File.new(Attachment.find_by!(:id => session[:bcf_file_id], :author => current_user).local_path)",
-      "render_path": null,
-      "location": {
-        "type": "method",
-        "class": "Bim::Bcf::IssuesController",
-        "method": "get_persisted_file"
-      },
-      "user_input": "Attachment.find_by!(:id => session[:bcf_file_id], :author => current_user).local_path",
-      "confidence": "Medium",
-      "note": "local_path is the file path. Users cannot write this attribute."
-    },
-    {
       "warning_type": "SQL Injection",
       "warning_code": 0,
       "fingerprint": "e76f4aba83d764ff008e505a9bfeb1b33283a682995954c871376fd1d7a8ca1f",
